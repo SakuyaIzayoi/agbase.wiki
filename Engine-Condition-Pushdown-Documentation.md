@@ -1,7 +1,7 @@
 This article is technically specific to MariaDB, but a majority of it will
 function the exact same in MySQL storage engines as well.
 
-## What is Engine Condition Pushdown
+# What is Engine Condition Pushdown
 
 When a SELECT query is called on a table by a client, the query is sent to the
 SQL server, and the server will ask the Table's storage engine for the relavant
