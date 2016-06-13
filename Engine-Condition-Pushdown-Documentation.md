@@ -1,5 +1,3 @@
-# MariaDB Engine Condition Pushdown
-
 This article is technically specific to MariaDB, but a majority of it will
 function the exact same in MySQL storage engines as well.
 
