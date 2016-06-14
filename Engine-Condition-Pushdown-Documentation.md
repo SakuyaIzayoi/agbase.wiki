@@ -4,7 +4,7 @@ function the exact same in MySQL storage engines as well.
 # What is Engine Condition Pushdown
 
 When a SELECT query is called on a table by a client, the query is sent to the
-SQL server, and the server will ask the Table's storage engine for the relavant
+SQL server, and the server will ask the Table's storage engine for the relevant
 rows. The rows are sent to the server, and the server filters out the requested
 rows based on the query's conditions (i.e. WHERE clause).
 
@@ -56,7 +56,7 @@ this document.
 
 The magic happens at the Storage Engine level with the method
 `ha_engine::cond_push()`. This method is called when the storage engine
-reicieves the condition from the server. It is up to the storage engine designer
+recieves the condition from the server. It is up to the storage engine designer
 to operate on this condition variable, parse the type of condition it is using
 MSYS's **Item** class, and create a row filter to use in `rnd_next()`.
 
@@ -73,12 +73,12 @@ of ECP.
 How the programmer uses this condition variable is up to them. A typical
 workflow for filtering using the pushed condition might look like this:
 
-**Recieve Condition** -> **Create Condition Tree** -> **Walk Condition Tree In
+**Receive Condition** -> **Create Condition Tree** -> **Walk Condition Tree In
 `rnd_next()`** -> **Send Filtered Rows to SQL Server**
 
 ### Pushable Conditions and Tables
 
-Each table recieves its own pushed condition, separate from the other parts of
+Each table receives its own pushed condition, separate from the other parts of
 the query. For example, for the query:
 
 ```
@@ -86,8 +86,8 @@ SELECT * FROM ship, cargo WHERE ship.displacement > 2000 AND cargo.tonnage > 500
 AND ship.cargoid = cargo.cargoid;
 ```
 
-The _ship_ table would recieve the condition **(ship.displacement > 2000)**, and
-the _cargo_ table would recieve **(cargo.tonnage > 500)**. Neither table would recieve
+The _ship_ table would receive the condition **(ship.displacement > 2000)**, and
+the _cargo_ table would receive **(cargo.tonnage > 500)**. Neither table would recieve
 the join condition **(ship.cargoid = cargo.cargoid)** because it is not a condition
 comparing a column versus a constant.
 
@@ -125,14 +125,14 @@ pointer that allows you to pass in whatever context structure you like, and
 | `Item::PREFIX` |
 | `Item::POSTFIX` |
 
-Chosing one or the other will allow yout to choose between a Polish or
+Choosing one or the other will allow you to choose between a Polish or
 Reverse-Polish ordering of conditions.
 
 An example usage of the above `Item_func::traverse_cond()` would be to pass in
 (via `void *argument`) a pointer to a vector, and store them in the vector for
 further processing into a row filter function.
 
-The `Cond_traverser` function must have a protoype like this:
+The `Cond_traverser` function must have a prototype like this:
 
 ```
 void traverser_function(const Item *item, void *args)
@@ -141,7 +141,7 @@ void traverser_function(const Item *item, void *args)
 The function can be named at your discretion, but it must have the same return
 type `void` and parameter types `const Item *` and `void *`
 
-The `const Item*` pointer that the function recieves is of supertype `Item`, so
+The `const Item*` pointer that the function receives is of supertype `Item`, so
 figuring out what subtype it actually is can be done with `item->type()`. If the
 `Item` is of type `Item_func*`, you can find it's _functype_ with
 `itemfunc->functype()`. A table of some example _functype_s can be found below.
