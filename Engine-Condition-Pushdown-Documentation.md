@@ -31,14 +31,14 @@ it will take effect.
 * At runtime:
 
   ```
-  SET optimizer_switch='engine_condition_pushdown=off';
+  SET optimizer_switch='engine_condition_pushdown=on';
   ```
 
 * In _my.cnf_:
 
   ```
   [mysqld]
-  optimizer_switch=engine_condition_pushdown=off
+  optimizer_switch=engine_condition_pushdown=on
   ```
 
 ### MariaDB
