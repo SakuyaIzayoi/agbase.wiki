@@ -19,6 +19,8 @@ optimizer, the WHERE clause of the SELECT query will be _pushed down_ to the
 storage engine, allowing the storage engine to selectively filter out the rows
 relevant to the query.
 
+This becomes especially relevant when the querying client and the database live across a network. Minimizing the number of rows that need to be sent to the client is an important optimization case. This is why distributed database storage engines and meta-storage engines (like SPIDER) are using ECP.
+
 Engine Condition Pushdown only works on numerical or string constants.
 
 ## Activating ECP
